@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Score Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@400;700;800&display=swap');
+        
+        :root {
+            /* Dark Theme Variables */
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #10b981;
+            --nav-bg: rgba(15, 23, 42, 0.9);
+            --card-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        [data-theme="light"] {
+            /* Light Theme Variables */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #059669;
+            --nav-bg: rgba(248, 250, 252, 0.9);
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-primary); 
+            color: var(--text-primary); 
+            margin: 0; 
+            padding: 0; 
+            -webkit-font-smoothing: antialiased; 
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        
+        .nav-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(135deg, #10b981, #3b82f6); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            margin-left: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            padding: 5px 10px;
+            text-decoration: none;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+            background: none;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Toggle Button */
+        #theme-toggle {
+            background: var(--bg-secondary);
+            border: 1px solid var(--text-secondary);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-left: 20px;
+        }
+
+        #theme-toggle:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Typography */
+        h1 { 
+            font-family: 'Outfit', sans-serif; 
+            font-size: 48px; 
+            margin-bottom: 10px; 
+            text-align: center;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #10b981, #3b82f6); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+
+        h2 { 
+            font-family: 'Outfit', sans-serif; 
+            font-size: 28px; 
+            margin-bottom: 20px; 
+            color: var(--text-primary); 
+            letter-spacing: -0.5px;
+        }
+
+        p { 
+            font-size: 18px; 
+            line-height: 1.8; 
+            color: var(--text-secondary); 
+            margin-bottom: 20px;
+        }
+
+        a.btn { 
+            color: var(--accent); 
+            text-decoration: none; 
+            font-weight: 600; 
+            padding: 12px 30px; 
+            border: 2px solid var(--accent); 
+            border-radius: 30px; 
+            transition: all 0.3s ease; 
+            display: inline-block; 
+            margin-top: 15px; 
+            font-size: 18px;
+        }
+
+        a.btn:hover { 
+            background-color: var(--accent); 
+            color: #fff; 
+            box-shadow: 0 10px 25px rgba(16,185,129,0.4); 
+            transform: translateY(-3px); 
+        }
+
+        /* Layout & Sections */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .trivia-container {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        #trivia-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 30px auto;
+            max-width: 800px;
+            min-height: 100px;
+            transition: opacity 0.3s ease;
+        }
+
+        #next-trivia-btn {
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #next-trivia-btn:hover {
+            background-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(16,185,129,0.4);
+            transform: translateY(-3px);
+        }
+
+        /* Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            object-fit: cover;
+            height: 250px;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            margin-top: 40px;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2 class="nav-logo">Cricket Live Mode ✨</h2>
+        <div class="nav-links">
+            <a href="index.html" style="color: var(--accent);">🏠 Home</a>
+            <a href="#trivia">Cricket Trivia</a>
+            <a href="#history">History</a>
+            <a href="#ipl">IPL</a>
+            <a href="#contact">Contact</a>
+            <button id="theme-toggle">☀️ Light Mode</button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="section-header">
+            <p>Don't miss any cricket match score stay updated!</p>
+        </div>
+
+        <!-- Trivia Section -->
+        <section id="trivia" class="trivia-container">
+            <h2>💡 DID YOU KNOW?</h2>
+            <div id="trivia-text">The longest cricket match took place in 1939 between England and South Africa. It lasted for 14 days!</div>
+            <button id="next-trivia-btn">Load Next Fact</button>
+            <div style="margin-top: 25px;">
+                <a href="https://www.cricbuzz.com/" target="_blank" class="btn">View Live Scores on Cricbuzz</a>
+            </div>
+        </section>
+
+        <!-- Grid Sections: History and IPL -->
+        <div class="grid-container">
+            <!-- Cricket History Card -->
+            <section id="history" class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Jasprit_Bumrah_in_PMO_New_Delhi.jpg" alt="Jasprit Bumrah">
+                <h2>Cricket History</h2>
+                <p>Cricket is a bat-and-ball game played between two teams of eleven players. The objective is to score more runs than the opposing team. Games can last from a few hours to several days. The sport is played on an oval-shaped field with a rectangular pitch in the center.</p>
+                <p>Ranjitsinhji Vibhaji Jadeja, often referred to as Ranji, is widely considered the father of Indian cricket. He was a pioneering cricketer of Indian origin who played for the English cricket team.</p>
+            </section>
+
+            <!-- IPL History Card -->
+            <section id="ipl" class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQK1jTDXvcd9tiqgLYdOg5-6dsBmJWmVte0azXAVuT8MPfdzHOdK0-uzplQxAma8xgY61g&usqp=CAU" alt="IPL Logo">
+                <h2>IPL History</h2>
+                <p>The Indian Premier League (IPL) is a professional Twenty20 cricket league in India, established in 2008 by the Board of Control for Cricket in India (BCCI).</p>
+                <p>It features franchise teams representing various Indian cities, and has become a globally popular and lucrative league. The first season was held in 2008, and the league has continued to be a major event in the cricket calendar.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <h1 class="gradient-text">Get in Touch</h1>
+        <h2>+91 1234567891 | abc@gmail.com</h2>
+    </footer>
+
+    <script>
+        // --- 1. Theme Toggle Logic ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        // Check local storage for theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            htmlElement.setAttribute('data-theme', savedTheme);
+            updateToggleButton(savedTheme);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            updateToggleButton(newTheme);
+        });
+
+        function updateToggleButton(theme) {
+            if (theme === 'light') {
+                themeToggle.innerHTML = '🌙 Dark Mode';
+            } else {
+                themeToggle.innerHTML = '☀️ Light Mode';
+            }
+        }
+
+        // --- 2. Interactive Trivia Engine ---
+        const triviaText = document.getElementById('trivia-text');
+        const nextTriviaBtn = document.getElementById('next-trivia-btn');
+        
+        const facts = [
+            "The longest cricket match took place in 1939 between England and South Africa. It lasted for 14 days and finally ended in a tie because the English team had to catch their boat home!",
+            "Sachin Tendulkar scored 100 international centuries, a record that remains unbroken.",
+            "The first ever international cricket match was played between the USA and Canada in 1844.",
+            "MS Dhoni is the only captain to win all three ICC white-ball trophies (World Cup, T20 World Cup, and Champions Trophy).",
+            "Chris Gayle holds the record for the highest individual score in a T20 match with 175 runs off just 66 balls.",
+            "Sir Don Bradman's Test batting average of 99.94 is widely considered the greatest statistical achievement in any major sport.",
+            "The Indian Premier League (IPL) is the most-attended cricket league in the world and ranks 6th among all sports leagues."
+        ];
+
+        nextTriviaBtn.addEventListener('click', () => {
+            // Fade out
+            triviaText.style.opacity = '0';
+            
+            setTimeout(() => {
+                let randomFact;
+                // Make sure we get a new fact
+                do {
+                    randomFact = facts[Math.floor(Math.random() * facts.length)];
+                } while (triviaText.innerText === randomFact);
+                
+                triviaText.innerText = randomFact;
+                
+                // Fade in
+                triviaText.style.opacity = '1';
+            }, 300);
+        });
+
+    </script>
+</body>
+</html>
